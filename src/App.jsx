@@ -2,14 +2,15 @@
 // Importa React e o hook useState para gerenciar estados
 import React, { useState } from 'react';
 // Importa componentes comuns da aplicação
-import { NavBar, WhatsAppButton } from './components/common';
+import { NavBar } from './components/common';
 // Importa as páginas principais do site
 import { 
   HomePage, 
   AboutPage, 
   ServicesPage, 
   ContactPage, 
-  BookingPage 
+  BookingPage,
+  StorePage
 } from './components/pages';
 // Importa os estilos globais
 import './styles/index.css';
@@ -19,12 +20,19 @@ import './styles/animations.css';
 // Componente principal da aplicação
 const BarbeariaPedro = () => {
   // Estado para controlar a aba ativa do menu
+  // Gerencia toda navegação SPA (Single Page Application)
   const [activeTab, setActiveTab] = useState('inicio');
+  
   // Estado para controlar se o menu mobile está aberto
+  // Usado para responsividade em dispositivos móveis
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Função que retorna a página de acordo com a aba ativa
+  // Router manual para navegação entre páginas sem library externa
   const renderPage = () => {
+    console.log(`🏠 Renderizando página: ${activeTab}`);
+    console.log(`📱 Menu mobile está: ${isMenuOpen ? 'aberto' : 'fechado'}`);
+    
     switch (activeTab) {
       case 'inicio':
         return <HomePage setActiveTab={setActiveTab} />;
@@ -32,11 +40,14 @@ const BarbeariaPedro = () => {
         return <AboutPage />;
       case 'serviços':
         return <ServicesPage setActiveTab={setActiveTab} />;
+      case 'loja':
+        return <StorePage />;
       case 'contato':
         return <ContactPage />;
       case 'agendamento':
         return <BookingPage />;
       default:
+        console.warn(`⚠️ Aba não reconhecida: ${activeTab}, redirecionando para início`);
         return <HomePage setActiveTab={setActiveTab} />;
     }
   };
@@ -55,8 +66,6 @@ const BarbeariaPedro = () => {
       <main>
         {renderPage()}
       </main>
-      {/* Botão flutuante do WhatsApp */}
-      <WhatsAppButton />
     </div>
   );
 };

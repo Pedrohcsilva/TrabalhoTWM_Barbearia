@@ -14,19 +14,22 @@ const TestimonialsSection = () => {
       <div className="container">
         {/* Título da seção */}
         <h2 
+          className="gradient-text"
           style={{
-            fontSize: '2.5rem',
+            fontSize: '2.8rem',
             fontWeight: 'bold',
             textAlign: 'center',
-            color: '#1e3a8a',
-            marginBottom: '64px'
+            marginBottom: '24px'
           }}
         >
-          O que nossos clientes dizem
+          ⭐ O que nossos clientes dizem
         </h2>
         
+        {/* Linha decorativa */}
+        <div className="divider" style={{ marginBottom: '64px' }}></div>
+        
         {/* Grid de cards de depoimentos */}
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-3 stagger-animation">
           {testimonials.slice(0, 3).map((testimonial, index) => (
             // Card de depoimento
             <div key={testimonial.id} className="card hover-lift">
@@ -34,23 +37,24 @@ const TestimonialsSection = () => {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '16px'
+                  gap: '12px',
+                  marginBottom: '20px'
                 }}
               >
                 {/* Avatar do cliente */}
                 <div 
                   style={{
-                    width: '48px',
-                    height: '48px',
+                    width: '56px',
+                    height: '56px',
                     borderRadius: '50%',
-                    background: '#1e3a8a',
+                    background: 'var(--gradient-primary)',
                     color: 'white',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '14px',
-                    fontWeight: 'bold'
+                    fontSize: '18px',
+                    fontWeight: 'bold',
+                    boxShadow: 'var(--shadow-primary)'
                   }}
                 >
                   {testimonial.avatar}
@@ -58,26 +62,26 @@ const TestimonialsSection = () => {
                 
                 {/* Nome e avaliação do cliente */}
                 <div>
-                  <p style={{ fontWeight: 'bold', color: '#1e3a8a', margin: 0 }}>
+                  <p style={{ fontWeight: 'bold', color: 'var(--primary-800)', margin: 0, fontSize: '18px' }}>
                     {testimonial.name}
                   </p>
-                  <div style={{ display: 'flex', gap: '2px' }}>
+                  <div style={{ display: 'flex', gap: '3px', marginTop: '4px' }}>
                     {/* Estrelas de avaliação */}
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} color="#fbbf24" fill="#fbbf24" size={16} />
+                      <Star key={i} color="var(--secondary-500)" fill="var(--secondary-500)" size={18} />
                     ))}
                   </div>
                 </div>
               </div>
               
               {/* Comentário do cliente */}
-              <p className="card-text" style={{ marginBottom: '12px', fontStyle: 'italic' }}>
+              <p className="card-text" style={{ marginBottom: '16px', fontStyle: 'italic', fontSize: '16px', lineHeight: '1.7' }}>
                 "{testimonial.comment}"
               </p>
               
               {/* Serviço realizado */}
-              <small style={{ color: '#6b7280' }}>
-                Serviço: {testimonial.service}
+              <small style={{ color: 'var(--neutral-500)', fontWeight: '600', fontSize: '14px' }}>
+                💼 Serviço: {testimonial.service}
               </small>
             </div>
           ))}

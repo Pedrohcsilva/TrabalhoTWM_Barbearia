@@ -7,23 +7,52 @@ const HeroSection = ({ setActiveTab }) => {
   return (
     // Seção hero com fundo gradiente e informações principais
     <section 
-      className="hero-section"
+      className="hero-section pattern-bg"
       style={{
         position: 'relative',
         height: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1e293b 100%)',
-        color: 'white'
+        background: 'var(--gradient-hero)',
+        color: 'white',
+        overflow: 'hidden'
       }}
     >
-      {/* Sobreposição escura para dar destaque ao conteúdo */}
+      {/* Elementos decorativos */}
+      <div 
+        style={{
+          position: 'absolute',
+          top: '10%',
+          right: '10%',
+          width: '200px',
+          height: '200px',
+          background: 'var(--gradient-secondary)',
+          borderRadius: '50%',
+          opacity: 0.1,
+          animation: 'float 6s ease-in-out infinite'
+        }}
+      ></div>
+      <div 
+        style={{
+          position: 'absolute',
+          bottom: '20%',
+          left: '5%',
+          width: '150px',
+          height: '150px',
+          background: 'var(--gradient-secondary)',
+          borderRadius: '50%',
+          opacity: 0.08,
+          animation: 'float 8s ease-in-out infinite reverse'
+        }}
+      ></div>
+      
+      {/* Sobreposição sutil para dar destaque ao conteúdo */}
       <div 
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'rgba(0,0,0,0.3)'
+          background: 'rgba(0,0,0,0.2)'
         }}
       ></div>
       
@@ -40,21 +69,33 @@ const HeroSection = ({ setActiveTab }) => {
       >
         {/* Nome do negócio */}
         <h1 
+          className="gradient-text"
           style={{
             fontSize: 'clamp(3rem, 8vw, 5rem)',
             fontWeight: 'bold',
-            marginBottom: '24px'
+            marginBottom: '24px',
+            textShadow: '0 4px 8px rgba(0, 0, 0, 0.3)',
+            background: 'linear-gradient(45deg, white, var(--secondary-300))',
+            backgroundClip: 'text',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent'
           }}
         >
           {BUSINESS_INFO.name}
         </h1>
         
+        {/* Linha decorativa */}
+        <div className="divider" style={{ width: '120px', margin: '0 auto 32px auto' }}></div>
+        
         {/* Slogan do negócio */}
         <p 
           style={{
-            fontSize: 'clamp(1.2rem, 4vw, 1.5rem)',
-            marginBottom: '32px',
-            opacity: 0.9
+            fontSize: 'clamp(1.2rem, 4vw, 1.8rem)',
+            marginBottom: '48px',
+            opacity: 0.95,
+            fontWeight: 300,
+            letterSpacing: '1px',
+            textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)'
           }}
         >
           {BUSINESS_INFO.tagline}
@@ -71,7 +112,10 @@ const HeroSection = ({ setActiveTab }) => {
         >
           {/* Botão para agendar horário */}
           <button 
-            onClick={() => setActiveTab('agendamento')}
+            onClick={() => {
+              console.log('🗓️ Botão "Agendar Horário" clicado na Hero Section');
+              setActiveTab('agendamento');
+            }}
             className="btn btn-primary hover-lift"
           >
             Agendar Horário
@@ -79,7 +123,10 @@ const HeroSection = ({ setActiveTab }) => {
           
           {/* Botão para ver serviços */}
           <button 
-            onClick={() => setActiveTab('serviços')}
+            onClick={() => {
+              console.log('✂️ Botão "Nossos Serviços" clicado na Hero Section');
+              setActiveTab('serviços');
+            }}
             className="btn btn-secondary hover-lift"
           >
             Nossos Serviços

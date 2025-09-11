@@ -21,19 +21,22 @@ const FeaturesSection = () => {
       <div className="container">
         {/* Título da seção */}
         <h2 
+          className="gradient-text"
           style={{
-            fontSize: '2.5rem',
+            fontSize: '2.8rem',
             fontWeight: 'bold',
             textAlign: 'center',
-            color: '#1e3a8a',
-            marginBottom: '64px'
+            marginBottom: '24px'
           }}
         >
           Por que escolher a Barbearia do Pedro?
         </h2>
         
+        {/* Linha decorativa */}
+        <div className="divider" style={{ marginBottom: '64px' }}></div>
+        
         {/* Grid de cards de características */}
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-3 stagger-animation">
           {FEATURES.map((feature) => {
             // Seleciona o ícone correto para cada característica
             const IconComponent = iconComponents[feature.icon];
@@ -47,13 +50,13 @@ const FeaturesSection = () => {
               >
                 {/* Ícone da característica */}
                 <IconComponent 
-                  color="#2563eb" 
-                  size={64} 
-                  style={{ marginBottom: '16px' }} 
+                  color="var(--secondary-500)" 
+                  size={72} 
+                  style={{ marginBottom: '24px' }} 
                 />
                 {/* Título e descrição */}
-                <h3 className="card-title">{feature.title}</h3>
-                <p className="card-text">{feature.description}</p>
+                <h3 className="card-title" style={{ fontSize: '24px', marginBottom: '16px' }}>{feature.title}</h3>
+                <p className="card-text" style={{ fontSize: '16px', lineHeight: '1.7' }}>{feature.description}</p>
               </div>
             );
           })}

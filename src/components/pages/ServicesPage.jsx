@@ -11,27 +11,31 @@ import { ServiceCard } from '../sections';
 const ServicesPage = ({ setActiveTab }) => {
   // Função chamada ao clicar em um serviço (pode ser expandida para mostrar detalhes)
   const handleServiceClick = (service) => {
+    console.log(`🎯 Serviço "${service.name}" clicado na página de serviços`);
     setActiveTab('agendamento');
   };
 
   // Renderiza a página de serviços
   return (
-    <div className="page-container" style={{ paddingTop: '80px', minHeight: '100vh', background: '#f9fafb' }}>
+    <div className="page-container" style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--neutral-50)' }}>
       <div className="container" style={{ padding: '64px 20px' }}>
         {/* Título da página */}
         <h1 
+          className="gradient-text"
           style={{
-            fontSize: '2.5rem',
+            fontSize: '2.8rem',
             fontWeight: 'bold',
             textAlign: 'center',
-            color: '#1e3a8a',
-            marginBottom: '64px'
+            marginBottom: '16px'
           }}
         >
           Nossos Serviços
         </h1>
+        {/* Linha decorativa */}
+        <div className="divider"></div>
+        
         {/* Lista de serviços em cards */}
-        <div className="grid grid-cols-4" style={{ marginBottom: '64px' }}>
+        <div className="grid grid-cols-4 stagger-animation" style={{ marginBottom: '80px' }}>
           {services.map((service) => (
             <ServiceCard 
               key={service.id} 
@@ -43,90 +47,115 @@ const ServicesPage = ({ setActiveTab }) => {
 
         {/* Seção de Produtos Premium */}
         <div 
-          className="animate-fadeIn"
+          className="animate-fadeIn hover-lift"
           style={{
-            background: '#1e3a8a',
+            background: 'var(--gradient-primary)',
             color: 'white',
-            padding: '48px',
-            borderRadius: '16px',
+            padding: '64px 48px',
+            borderRadius: 'var(--radius-2xl)',
             textAlign: 'center',
-            boxShadow: '0 10px 25px rgba(30, 58, 138, 0.3)'
+            boxShadow: 'var(--shadow-primary)',
+            position: 'relative',
+            overflow: 'hidden'
           }}
         >
-          <h2 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '16px' }}>
-            Produtos Premium
+          {/* Elemento decorativo */}
+          <div 
+            style={{
+              position: 'absolute',
+              top: '-50%',
+              right: '-10%',
+              width: '300px',
+              height: '300px',
+              background: 'var(--gradient-secondary)',
+              borderRadius: '50%',
+              opacity: 0.1
+            }}
+          ></div>
+          
+          <h2 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '24px', position: 'relative' }}>
+            ✨ Produtos Premium
           </h2>
-          <p style={{ fontSize: '18px', marginBottom: '32px', opacity: 0.9 }}>
+          <p style={{ fontSize: '20px', marginBottom: '48px', opacity: 0.95, position: 'relative' }}>
             Utilizamos apenas produtos de alta qualidade para garantir o melhor resultado e cuidado com seus cabelos e pele.
           </p>
           {/* Cards de produtos premium */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '32px', flexWrap: 'wrap', marginBottom: '32px' }}>
-            <div style={{ textAlign: 'center' }}>
-              <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>Shampoos</h4>
-              <p style={{ opacity: 0.8 }}>Marcas premium para todos os tipos de cabelo</p>
+            <div className="hover-scale" style={{ textAlign: 'center', padding: '24px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: 'var(--radius-lg)', backdropFilter: 'blur(10px)' }}>
+              <div style={{ fontSize: '32px', marginBottom: '12px' }}>🧴</div>
+              <h4 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '8px' }}>Shampoos</h4>
+              <p style={{ opacity: 0.9 }}>Marcas premium para todos os tipos de cabelo</p>
             </div>
-            <div style={{ textAlign: 'center' }}>
-              <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>Óleos</h4>
-              <p style={{ opacity: 0.8 }}>Hidratação e brilho natural</p>
+            <div className="hover-scale" style={{ textAlign: 'center', padding: '24px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: 'var(--radius-lg)', backdropFilter: 'blur(10px)' }}>
+              <div style={{ fontSize: '32px', marginBottom: '12px' }}>✨</div>
+              <h4 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '8px' }}>Óleos</h4>
+              <p style={{ opacity: 0.9 }}>Hidratação e brilho natural</p>
             </div>
-            <div style={{ textAlign: 'center' }}>
-              <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>Pomadas</h4>
-              <p style={{ opacity: 0.8 }}>Fixação e modelagem duradoura</p>
+            <div className="hover-scale" style={{ textAlign: 'center', padding: '24px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: 'var(--radius-lg)', backdropFilter: 'blur(10px)' }}>
+              <div style={{ fontSize: '32px', marginBottom: '12px' }}>💎</div>
+              <h4 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '8px' }}>Pomadas</h4>
+              <p style={{ opacity: 0.9 }}>Fixação e modelagem duradoura</p>
             </div>
-          </div>
 
           {/* Botão para agendar horário */}
           <button 
-            onClick={() => setActiveTab('agendamento')}
+            onClick={() => {
+              console.log('🗓️ Botão "Agende seu Horário" clicado na seção de Produtos Premium');
+              setActiveTab('agendamento');
+            }}
             className="btn btn-secondary hover-lift"
             style={{ 
-              background: 'white',
-              color: '#1e3a8a',
-              border: 'none',
-              fontSize: '18px',
-              padding: '16px 32px'
+              fontSize: '20px',
+              padding: '20px 40px',
+              position: 'relative'
             }}
           >
-            Agende seu Horário
+            🗓️ Agende seu Horário
           </button>
         </div>
+      </div>
 
         {/* Seção de Dicas de cuidados */}
-        <div style={{ marginTop: '64px' }}>
+        <div style={{ marginTop: '96px' }}>
           <h2 
+            className="gradient-text"
             style={{
-              fontSize: '2rem',
+              fontSize: '2.4rem',
               fontWeight: 'bold',
               textAlign: 'center',
-              color: '#1e3a8a',
-              marginBottom: '48px'
+              marginBottom: '24px'
             }}
           >
-            Dicas de Cuidados
+            💡 Dicas de Cuidados
           </h2>
+          <div className="divider" style={{ marginBottom: '64px' }}></div>
+          
           {/* Cards de dicas */}
-          <div className="grid grid-cols-3">
+          <div className="grid grid-cols-3 stagger-animation">
             <div className="card hover-lift">
-              <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '12px' }}>
+              <div style={{ fontSize: '48px', textAlign: 'center', marginBottom: '20px' }}>💇‍♂️</div>
+              <h4 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary-800)', marginBottom: '16px', textAlign: 'center' }}>
                 Cuidados com o Cabelo
               </h4>
-              <p style={{ color: '#6b7280', lineHeight: '1.6' }}>
+              <p style={{ color: 'var(--neutral-600)', lineHeight: '1.8', textAlign: 'center' }}>
                 Lave o cabelo a cada 2-3 dias, use produtos adequados ao seu tipo de cabelo e evite água muito quente.
               </p>
             </div>
             <div className="card hover-lift">
-              <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '12px' }}>
+              <div style={{ fontSize: '48px', textAlign: 'center', marginBottom: '20px' }}>🧔</div>
+              <h4 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary-800)', marginBottom: '16px', textAlign: 'center' }}>
                 Manutenção da Barba
               </h4>
-              <p style={{ color: '#6b7280', lineHeight: '1.6' }}>
+              <p style={{ color: 'var(--neutral-600)', lineHeight: '1.8', textAlign: 'center' }}>
                 Use óleos específicos para barba, escove diariamente e mantenha a higiene com produtos adequados.
               </p>
             </div>
             <div className="card hover-lift">
-              <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '12px' }}>
+              <div style={{ fontSize: '48px', textAlign: 'center', marginBottom: '20px' }}>⏰</div>
+              <h4 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary-800)', marginBottom: '16px', textAlign: 'center' }}>
                 Frequência Ideal
               </h4>
-              <p style={{ color: '#6b7280', lineHeight: '1.6' }}>
+              <p style={{ color: 'var(--neutral-600)', lineHeight: '1.8', textAlign: 'center' }}>
                 Corte: 3-4 semanas • Barba: 1-2 semanas • Sobrancelha: 2-3 semanas
               </p>
             </div>

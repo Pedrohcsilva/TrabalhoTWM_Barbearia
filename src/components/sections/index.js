@@ -3,3 +3,5 @@ export { default as HeroSection } from './HeroSection'; // Seção principal (he
 export { default as FeaturesSection } from './FeaturesSection'; // Seção de características
 export { default as TestimonialsSection } from './TestimonialsSection'; // Seção de depoimentos
 export { default as ServiceCard } from './ServiceCard'; // Card de serviço
+export { default as ProductCard } from './ProductCard'; // Card de produto
+export { default as ShoppingCartModal } from './ShoppingCartModal'; // Modal do carrinho

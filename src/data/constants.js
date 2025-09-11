@@ -41,6 +41,7 @@ export const NAVIGATION_TABS = [
   { id: 'inicio', label: 'Início', path: '/' },
   { id: 'sobre', label: 'Sobre', path: '/sobre' },
   { id: 'serviços', label: 'Serviços', path: '/servicos' },
+  { id: 'loja', label: 'Loja', path: '/loja' },
   { id: 'contato', label: 'Contato', path: '/contato' },
   { id: 'agendamento', label: 'Agendamento', path: '/agendamento' }
 ];

@@ -18,6 +18,9 @@ const ContactForm = ({ onSubmit }) => {
 
   // Função para lidar com o envio do formulário
   const handleSubmit = () => {
+    console.log('📧 Formulário de Contato: Tentativa de envio');
+    console.log('📋 Dados do formulário:', formData);
+    
     // Validações customizadas para email e telefone
     const customValidations = {
       email: validateEmail,
@@ -29,12 +32,17 @@ const ContactForm = ({ onSubmit }) => {
 
     // Se o formulário for válido, executa a ação de envio
     if (validateForm(requiredFields, customValidations)) {
+      console.log('✅ Formulário de Contato: Validação passou - enviando dados');
       if (onSubmit) {
         onSubmit(formData); // Chama função passada via props
       } else {
         alert('Mensagem enviada! Entraremos em contato em breve.');
       }
       resetForm(); // Limpa o formulário
+      console.log('🧹 Formulário de Contato: Formulário resetado');
+    } else {
+      console.log('❌ Formulário de Contato: Validação falhou');
+      console.log('🐛 Erros encontrados:', errors);
     }
   };
 
@@ -143,7 +151,10 @@ const ContactForm = ({ onSubmit }) => {
 
       {/* Botão de envio */}
       <button
-        onClick={handleSubmit}
+        onClick={() => {
+          console.log('🖱️ Botão "Enviar Mensagem" clicado no formulário de contato');
+          handleSubmit();
+        }}
         className="btn btn-primary mobile-full"
         style={{ width: '100%' }}
       >

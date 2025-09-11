@@ -1,9 +1,10 @@
 // Importa o React e os ícones utilizados na página de contato
 import React from 'react';
 import { Phone, MapPin, Clock, Mail, Instagram, MessageCircle } from 'lucide-react';
-// Importa as informações de contato e o formulário de contato
+// Importa as informações de contato, o formulário de contato e o botão do WhatsApp
 import { CONTACT_INFO } from '../../data';
 import { ContactForm } from '../forms';
+import { WhatsAppButton } from '../common';
 
 // Componente principal da página de contato
 const ContactPage = () => {
@@ -188,6 +189,9 @@ const ContactPage = () => {
           </div>
         </div>
       </div>
+      
+      {/* Botão flutuante do WhatsApp - apenas na página de contato */}
+      <WhatsAppButton />
     </div>
   );
 };

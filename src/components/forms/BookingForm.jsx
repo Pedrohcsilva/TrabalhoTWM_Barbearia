@@ -25,7 +25,7 @@ const BookingForm = ({ onSubmit }) => {
 
   // Wrapper para resetForm com log
   const resetFormWithLog = () => {
-    console.log('Formulário resetado!');
+    console.log('🧹 Formulário de Agendamento: Formulário resetado!');
     resetForm();
   };
 
@@ -33,7 +33,8 @@ const BookingForm = ({ onSubmit }) => {
   const handleServiceChange = (e) => {
     handleInputChange(e);
     if (e.target.name === 'service') {
-      console.log('Serviço selecionado:', e.target.value);
+      const selectedService = services.find(s => s.id.toString() === e.target.value);
+      console.log('🎯 Serviço selecionado:', selectedService?.name || e.target.value);
     }
   };
 
@@ -41,10 +42,10 @@ const BookingForm = ({ onSubmit }) => {
   const handleDateTimeChange = (e) => {
     handleInputChange(e);
     if (e.target.name === 'date') {
-      console.log('Data selecionada:', e.target.value);
+      console.log('📅 Data selecionada:', e.target.value);
     }
     if (e.target.name === 'time') {
-      console.log('Horário selecionado:', e.target.value);
+      console.log('⏰ Horário selecionado:', e.target.value);
     }
   };
 
@@ -79,22 +80,27 @@ const BookingForm = ({ onSubmit }) => {
 
   // Função para lidar com o envio do formulário
   const handleSubmit = () => {
+    console.log('🗓️ Formulário de Agendamento: Tentativa de envio');
     // Valida o formulário usando função utilitária
     const validation = validateBookingForm(formData);
-    console.log('Dados do formulário enviados:', formData);
+    console.log('📋 Dados do agendamento:', formData);
+    console.log('🔍 Resultado da validação:', validation);
+    
     // Se válido, executa ação de envio ou integração padrão com WhatsApp
     if (validation.isValid) {
+      console.log('✅ Formulário de Agendamento: Validação passou - processando agendamento');
       if (onSubmit) {
         onSubmit(formData);
       } else {
         // Apenas alerta de confirmação, sem abrir WhatsApp
-  alert('Horário marcado com sucesso! Obrigado por agendar conosco.');
-  console.log('Horário marcado para:', formData);
+        alert('Horário marcado com sucesso! Obrigado por agendar conosco.');
+        console.log('🎉 Horário marcado com sucesso para:', formData.name);
       }
       resetFormWithLog(); // Limpa o formulário com log
     } else {
+      console.log('❌ Formulário de Agendamento: Validação falhou');
+      console.log('🐛 Erros de validação:', validation.errors);
       setErrors(validation.errors); // Exibe erros de validação
-      console.warn('Erros de validação:', validation.errors);
     }
   };
 
@@ -300,7 +306,10 @@ const BookingForm = ({ onSubmit }) => {
 
         {/* Botão de envio */}
         <button
-          onClick={handleSubmit}
+          onClick={() => {
+            console.log('🖱️ Botão "Agendar Horário" clicado no formulário de agendamento');
+            handleSubmit();
+          }}
           className="btn btn-primary hover-lift"
           style={{ width: '100%', fontSize: '18px', padding: '16px' }}
         >

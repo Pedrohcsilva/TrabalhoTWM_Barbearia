@@ -40,7 +40,6 @@ const BookingPage = () => {
           Escolha o serviço, data e horário que melhor se adequam à sua agenda. 
           Entraremos em contato via WhatsApp para confirmação.
         </p>
-
         {/* Formulário de agendamento */}
         <BookingForm onSubmit={handleBookingSubmit} />
 

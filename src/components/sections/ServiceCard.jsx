@@ -6,6 +6,8 @@ import { formatPrice } from '../../utils';
 const ServiceCard = ({ service, onClick }) => {
   // Função para lidar com clique no card
   const handleClick = () => {
+    console.log(`🎯 Card do serviço "${service.name}" clicado`);
+    console.log(`💰 Preço: ${service.price} | ⏱️ Duração: ${service.duration}`);
     if (onClick) onClick(service);
   };
 

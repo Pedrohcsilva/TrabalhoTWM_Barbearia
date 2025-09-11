@@ -19,6 +19,7 @@ const NavBar = ({ activeTab, setActiveTab, isMenuOpen, setIsMenuOpen }) => {
 
   // Troca a aba ativa e fecha o menu mobile
   const handleTabClick = (tabId) => {
+    console.log(`📱 Menu navegação: "${tabId}" clicado`);
     setActiveTab(tabId);
     setIsMenuOpen(false);
   };
@@ -47,7 +48,10 @@ const NavBar = ({ activeTab, setActiveTab, isMenuOpen, setIsMenuOpen }) => {
         {/* Botão para abrir/fechar menu mobile */}
         <button
           className="mobile-menu-button mobile-only"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          onClick={() => {
+            console.log(`🍔 Menu mobile ${isMenuOpen ? 'fechado' : 'aberto'}`);
+            setIsMenuOpen(!isMenuOpen);
+          }}
           aria-label="Toggle menu"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}

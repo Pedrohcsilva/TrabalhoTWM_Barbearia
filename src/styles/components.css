@@ -5,19 +5,20 @@
   top: 0;
   width: 100%;
   z-index: 50;
-  transition: all 0.3s ease;
+  transition: var(--transition-normal);
 }
 
 /* Fundo escuro e sombra quando a navbar está rolada */
 .navbar-scrolled {
-  background: rgba(30, 58, 138, 0.95);
+  background: rgba(15, 23, 42, 0.95);
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
+  border-bottom: 1px solid var(--secondary-500);
 }
 
 /* Fundo escuro padrão da navbar */
 .navbar-transparent {
-  background: rgba(30, 58, 138, 0.95); /* fundo escuro igual ao scrolled */
+  background: rgba(15, 23, 42, 0.95);
 }
 
 /* Container interno da navbar, organiza logo e menu */
@@ -46,6 +47,7 @@
   font-weight: bold;
   margin: 0;
   letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 /* Menu de navegação desktop */
@@ -62,19 +64,25 @@
   font-size: 16px;
   cursor: pointer;
   text-transform: capitalize;
-  padding: 8px 0;
-  transition: all 0.2s ease;
-  border-bottom: 2px solid transparent;
+  padding: 12px 16px;
+  transition: var(--transition-fast);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
 }
 
 /* Hover do botão do menu desktop */
 .nav-button:hover {
-  color: #93c5fd;
+  color: var(--secondary-400);
+  background: rgba(245, 158, 11, 0.1);
+  transform: translateY(-1px);
 }
 
 /* Botão ativo do menu desktop */
 .nav-button-active {
-  border-bottom: 2px solid #93c5fd;
+  background: var(--gradient-secondary);
+  color: white;
+  box-shadow: var(--shadow-secondary);
 }
 
 /* Botão para abrir menu mobile */
@@ -83,13 +91,21 @@
   border: none;
   color: white;
   cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.mobile-menu-button:hover {
+  background: rgba(245, 158, 11, 0.1);
 }
 
 /* Menu mobile aberto */
 .mobile-menu {
-  background: rgba(30, 58, 138, 0.95);
+  background: var(--gradient-primary);
   backdrop-filter: blur(10px);
   padding-bottom: 16px;
+  border-top: 1px solid var(--secondary-500);
 }
 
 /* Botão do menu mobile */
@@ -99,65 +115,100 @@
   color: white;
   width: 100%;
   text-align: left;
-  padding: 12px 20px;
+  padding: 16px 24px;
   font-size: 16px;
   cursor: pointer;
   text-transform: capitalize;
-  transition: all 0.2s ease;
+  transition: var(--transition-fast);
+  border-left: 3px solid transparent;
 }
 
 /* Hover do botão do menu mobile */
 .mobile-menu-item:hover {
-  background: rgba(30, 58, 138, 0.6);
+  background: rgba(245, 158, 11, 0.15);
+  border-left-color: var(--secondary-400);
+  padding-left: 28px;
 }
 
 /* Botão ativo do menu mobile */
 .mobile-menu-item-active {
-  background: rgba(30, 58, 138, 0.8);
+  background: rgba(245, 158, 11, 0.2);
+  border-left-color: var(--secondary-500);
+  color: var(--secondary-400);
 }
 
 /* ====== Estilos dos Botões ====== */
 /* Botão padrão */
 .btn {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: var(--transition-normal);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Efeito de ondulação nos botões */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: width 0.6s, height 0.6s;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Botão primário */
 .btn-primary {
-  background: #2563eb;
+  background: var(--gradient-primary);
   color: white;
   padding: 16px 32px;
   font-size: 18px;
+  box-shadow: var(--shadow-primary);
 }
 
 /* Hover do botão primário */
 .btn-primary:hover {
-  background: #1d4ed8;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2xl), var(--shadow-primary);
 }
 
 /* Botão secundário */
 .btn-secondary {
-  background: transparent;
-  color: white;
-  border: 2px solid white;
+  background: var(--gradient-secondary);
+  color: var(--neutral-900);
   padding: 16px 32px;
   font-size: 18px;
+  box-shadow: var(--shadow-secondary);
 }
 
 /* Hover do botão secundário */
 .btn-secondary:hover {
-  background: white;
-  color: #1e3a8a;
+  background: var(--gradient-secondary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2xl), var(--shadow-secondary);
 }
 
 /* Botão pequeno */
@@ -170,50 +221,80 @@
 /* Card padrão */
 .card {
   background: white;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  padding: 32px 24px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition-normal);
+  border: 1px solid var(--neutral-200);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efeito glassmorphism nos cards */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: var(--gradient-card);
+  border-radius: var(--radius-xl);
+  z-index: -1;
+  opacity: 0;
+  transition: var(--transition-normal);
 }
 
 /* Hover do card */
 .card:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--secondary-300);
+}
+
+.card:hover::before {
+  opacity: 1;
 }
 
 /* Ícone do card */
 .card-icon {
   font-size: 48px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
 /* Título do card */
 .card-title {
-  font-size: 20px;
-  font-weight: bold;
-  color: #1e3a8a;
-  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-800);
+  margin-bottom: 12px;
+  text-align: center;
 }
 
 /* Preço do card */
 .card-price {
-  font-size: 24px;
-  font-weight: bold;
-  color: #2563eb;
-  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 800;
+  background: var(--gradient-secondary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+  text-align: center;
 }
 
 /* Texto do card */
 .card-text {
-  color: #6b7280;
-  line-height: 1.6;
+  color: var(--neutral-600);
+  line-height: 1.7;
+  text-align: center;
 }
 
 /* ====== Estilos dos Formulários ====== */
 /* Grupo de campos do formulário */
 .form-group {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 /* Linha de campos do formulário (duas colunas) */
@@ -226,34 +307,38 @@
 /* Label dos campos do formulário */
 .label {
   display: block;
-  font-size: 14px;
-  font-weight: 500;
-  color: #374151;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--neutral-800);
   margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 /* Campos de input, select e textarea */
 .input, .select, .textarea {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
+  padding: 16px 20px;
+  border: 2px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
   font-size: 16px;
-  transition: all 0.2s ease;
+  transition: var(--transition-fast);
   box-sizing: border-box;
+  background: var(--neutral-50);
 }
 
 /* Efeito de foco nos campos do formulário */
 .input:focus, .select:focus, .textarea:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: var(--secondary-500);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+  background: white;
 }
 
 /* Textarea ajustável */
 .textarea {
   resize: vertical;
-  min-height: 100px;
+  min-height: 120px;
 }
 
 /* ====== Estilos de Grid ====== */
@@ -296,4 +381,43 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
+}
+
+/* ===== COMPONENTES DE PRODUTO ===== */
+/* Cards de produtos da loja */
+.product-card {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  background: white;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  border-color: var(--primary-200);
+  box-shadow: var(--shadow-xl);
+}
+
+.product-image {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.product-image img {
+  transition: transform 0.3s ease;
+  border: 1px solid var(--neutral-200);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+/* Badges de desconto e estoque */
+.discount-badge {
+  background: var(--gradient-secondary);
+  color: var(--neutral-900);
+}
+
+.out-of-stock-badge {
+  background: var(--error);
+  color: white;
 }

@@ -1,3 +1,6 @@
+/* ====== Importa Paleta de Cores Moderna ====== */
+@import './colors.css';
+
 /* ====== Reset e Estilos Base ====== */
 /* Remove margens e paddings padrão dos elementos e define box-sizing para facilitar layouts responsivos */
 * {
@@ -13,8 +16,9 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.5;
-  color: #1f2937;
+  line-height: 1.6;
+  color: var(--neutral-900);
+  background: var(--neutral-50);
 }
 
 /* Suaviza o scroll ao navegar por âncoras */
@@ -41,6 +45,38 @@ html {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Efeitos de elevação para interações */
+.hover-lift {
+  transition: var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Background com padrão sutil */
+.pattern-bg {
+  background-image: radial-gradient(circle at 1px 1px, var(--neutral-300) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Texto com gradiente */
+.gradient-text {
+  background: var(--gradient-secondary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Linha decorativa */
+.divider {
+  height: 2px;
+  background: var(--gradient-secondary);
+  border-radius: var(--radius-full);
+  margin: 32px auto;
+  width: 80px;
 }
 
 /* ====== Design Responsivo ====== */

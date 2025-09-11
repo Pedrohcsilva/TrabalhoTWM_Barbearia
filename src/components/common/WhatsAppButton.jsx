@@ -21,6 +21,10 @@ const WhatsAppButton = ({ message = '' }) => {
       rel="noopener noreferrer"
       className="whatsapp-button hover-scale animate-pulse"
       aria-label="Contato via WhatsApp"
+      onClick={() => {
+        console.log('💬 Botão WhatsApp clicado - Redirecionando para WhatsApp');
+        console.log(`📱 URL WhatsApp: ${whatsappUrl}`);
+      }}
       style={{
         position: 'fixed', // Fixa o botão na tela
         bottom: '24px', // Distância do rodapé
