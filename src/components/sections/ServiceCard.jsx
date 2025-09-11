@@ -1,12 +1,16 @@
+// Importa o React e função utilitária para formatar preço
 import React from 'react';
 import { formatPrice } from '../../utils';
 
+// Componente de card de serviço
 const ServiceCard = ({ service, onClick }) => {
+  // Função para lidar com clique no card
   const handleClick = () => {
     if (onClick) onClick(service);
   };
 
   return (
+    // Card de serviço com informações, preço, desconto e duração
     <div 
       className="card hover-lift service-card"
       onClick={handleClick}
@@ -15,12 +19,16 @@ const ServiceCard = ({ service, onClick }) => {
         cursor: onClick ? 'pointer' : 'default'
       }}
     >
+      {/* Ícone do serviço */}
       <div className="card-icon">{service.icon}</div>
       
+      {/* Nome do serviço */}
       <h3 className="card-title">{service.name}</h3>
       
+      {/* Seção de preço, preço original e desconto */}
       <div className="price-section" style={{ marginBottom: '12px' }}>
         <p className="card-price">{service.price}</p>
+        {/* Preço original, se houver */}
         {service.originalPrice && (
           <p 
             style={{
@@ -33,6 +41,7 @@ const ServiceCard = ({ service, onClick }) => {
             {formatPrice(service.originalPrice)}
           </p>
         )}
+        {/* Desconto, se houver */}
         {service.discount && (
           <span 
             style={{
@@ -49,10 +58,12 @@ const ServiceCard = ({ service, onClick }) => {
         )}
       </div>
       
+      {/* Descrição do serviço */}
       <p className="card-text" style={{ marginBottom: '8px' }}>
         {service.description}
       </p>
       
+      {/* Duração do serviço */}
       <small style={{ color: '#6b7280' }}>
         Duração: {service.duration}
       </small>
@@ -60,4 +71,5 @@ const ServiceCard = ({ service, onClick }) => {
   );
 };
 
+// Exporta o componente para uso em outras partes do projeto
 export default ServiceCard;

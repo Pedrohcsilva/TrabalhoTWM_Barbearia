@@ -1,25 +1,38 @@
+
+// Componente da barra de navegação principal do site
 import React from 'react';
+// Ícones do menu e da tesoura
 import { Menu, X, Scissors } from 'lucide-react';
+// Hook para detectar se a página foi rolada
 import { useScroll } from '../../hooks';
+// Tabs de navegação (Início, Sobre, etc.)
 import { NAVIGATION_TABS } from '../../data';
 
+// Props:
+// activeTab: aba ativa
+// setActiveTab: função para trocar aba
+// isMenuOpen: estado do menu mobile
+// setIsMenuOpen: função para abrir/fechar menu mobile
 const NavBar = ({ activeTab, setActiveTab, isMenuOpen, setIsMenuOpen }) => {
+  // Detecta se a página foi rolada para aplicar fundo escuro
   const isScrolled = useScroll(50);
 
+  // Troca a aba ativa e fecha o menu mobile
   const handleTabClick = (tabId) => {
     setActiveTab(tabId);
     setIsMenuOpen(false);
   };
 
+  // Renderiza a barra de navegação
   return (
     <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : 'navbar-transparent'}`}>
       <div className="nav-content">
+        {/* Logo e nome da barbearia */}
         <div className="logo">
           <Scissors color="white" size={32} />
           <h1 className="logo-text">Barbearia do Pedro</h1>
         </div>
-        
-        {/* Desktop Menu */}
+        {/* Menu desktop */}
         <div className="desktop-menu desktop-only">
           {NAVIGATION_TABS.map((tab) => (
             <button
@@ -31,8 +44,7 @@ const NavBar = ({ activeTab, setActiveTab, isMenuOpen, setIsMenuOpen }) => {
             </button>
           ))}
         </div>
-
-        {/* Mobile Menu Button */}
+        {/* Botão para abrir/fechar menu mobile */}
         <button
           className="mobile-menu-button mobile-only"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -41,8 +53,7 @@ const NavBar = ({ activeTab, setActiveTab, isMenuOpen, setIsMenuOpen }) => {
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-
-      {/* Mobile Menu */}
+      {/* Menu mobile aberto */}
       {isMenuOpen && (
         <div className="mobile-menu mobile-only">
           {NAVIGATION_TABS.map((tab) => (
@@ -62,4 +73,5 @@ const NavBar = ({ activeTab, setActiveTab, isMenuOpen, setIsMenuOpen }) => {
   );
 };
 
+// Exporta o componente para uso no App.jsx
 export default NavBar;

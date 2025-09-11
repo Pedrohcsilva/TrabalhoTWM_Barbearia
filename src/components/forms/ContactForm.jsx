@@ -1,8 +1,11 @@
+// Importa o React, hook personalizado para manipulação de formulário e funções de validação
 import React from 'react';
 import { useFormData } from '../../hooks';
 import { validateEmail, validatePhone, validateRequired } from '../../utils';
 
+// Componente de formulário de contato
 const ContactForm = ({ onSubmit }) => {
+  // Estado inicial do formulário
   const initialData = {
     name: '',
     email: '',
@@ -10,27 +13,33 @@ const ContactForm = ({ onSubmit }) => {
     message: ''
   };
 
+  // Utiliza hook personalizado para manipular dados, erros e funções do formulário
   const { formData, errors, handleInputChange, resetForm, validateForm } = useFormData(initialData);
 
+  // Função para lidar com o envio do formulário
   const handleSubmit = () => {
+    // Validações customizadas para email e telefone
     const customValidations = {
       email: validateEmail,
       phone: validatePhone
     };
 
+    // Campos obrigatórios
     const requiredFields = ['name', 'phone', 'message'];
 
+    // Se o formulário for válido, executa a ação de envio
     if (validateForm(requiredFields, customValidations)) {
       if (onSubmit) {
-        onSubmit(formData);
+        onSubmit(formData); // Chama função passada via props
       } else {
         alert('Mensagem enviada! Entraremos em contato em breve.');
       }
-      resetForm();
+      resetForm(); // Limpa o formulário
     }
   };
 
   return (
+    // Container do formulário de contato
     <div 
       style={{
         background: '#f9fafb',
@@ -39,6 +48,7 @@ const ContactForm = ({ onSubmit }) => {
         boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
       }}
     >
+      {/* Título do formulário */}
       <h3 
         style={{
           fontSize: '24px',
@@ -50,6 +60,7 @@ const ContactForm = ({ onSubmit }) => {
         Envie uma Mensagem
       </h3>
 
+      {/* Linha de campos nome e telefone */}
       <div className="form-row">
         <div className="form-group">
           <label className="label">Nome *</label>
@@ -62,6 +73,7 @@ const ContactForm = ({ onSubmit }) => {
             placeholder="Seu nome completo"
             style={errors.name ? { borderColor: '#ef4444' } : {}}
           />
+          {/* Exibe erro de validação do nome */}
           {errors.name && (
             <small style={{ color: '#ef4444', fontSize: '12px' }}>
               {errors.name}
@@ -80,6 +92,7 @@ const ContactForm = ({ onSubmit }) => {
             placeholder="(11) 99999-9999"
             style={errors.phone ? { borderColor: '#ef4444' } : {}}
           />
+          {/* Exibe erro de validação do telefone */}
           {errors.phone && (
             <small style={{ color: '#ef4444', fontSize: '12px' }}>
               {errors.phone}
@@ -88,6 +101,7 @@ const ContactForm = ({ onSubmit }) => {
         </div>
       </div>
 
+      {/* Campo de e-mail */}
       <div className="form-group">
         <label className="label">E-mail</label>
         <input
@@ -99,6 +113,7 @@ const ContactForm = ({ onSubmit }) => {
           placeholder="seu@email.com"
           style={errors.email ? { borderColor: '#ef4444' } : {}}
         />
+        {/* Exibe erro de validação do e-mail */}
         {errors.email && (
           <small style={{ color: '#ef4444', fontSize: '12px' }}>
             {errors.email}
@@ -106,6 +121,7 @@ const ContactForm = ({ onSubmit }) => {
         )}
       </div>
 
+      {/* Campo de mensagem */}
       <div className="form-group">
         <label className="label">Mensagem *</label>
         <textarea
@@ -117,6 +133,7 @@ const ContactForm = ({ onSubmit }) => {
           rows="4"
           style={errors.message ? { borderColor: '#ef4444' } : {}}
         />
+        {/* Exibe erro de validação da mensagem */}
         {errors.message && (
           <small style={{ color: '#ef4444', fontSize: '12px' }}>
             {errors.message}
@@ -124,6 +141,7 @@ const ContactForm = ({ onSubmit }) => {
         )}
       </div>
 
+      {/* Botão de envio */}
       <button
         onClick={handleSubmit}
         className="btn btn-primary mobile-full"
@@ -135,4 +153,5 @@ const ContactForm = ({ onSubmit }) => {
   );
 };
 
+// Exporta o componente para uso em outras partes do projeto
 export default ContactForm;

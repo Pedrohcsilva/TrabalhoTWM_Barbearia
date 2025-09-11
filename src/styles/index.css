@@ -1,10 +1,12 @@
-/* Reset e Base Styles */
+/* ====== Reset e Estilos Base ====== */
+/* Remove margens e paddings padrão dos elementos e define box-sizing para facilitar layouts responsivos */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Define fonte padrão, suavização de fontes, cor e espaçamento do texto do body */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
@@ -15,17 +17,20 @@ body {
   color: #1f2937;
 }
 
+/* Suaviza o scroll ao navegar por âncoras */
 html {
   scroll-behavior: smooth;
 }
 
-/* Utility Classes */
+/* ====== Classes Utilitárias ====== */
+/* Container centralizado e com largura máxima para conteúdo principal */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
+/* Classe para elementos apenas para leitores de tela (acessibilidade) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -38,31 +43,33 @@ html {
   border: 0;
 }
 
-/* Responsive Design */
+/* ====== Design Responsivo ====== */
 @media (max-width: 768px) {
+  /* Esconde elementos apenas para desktop em telas pequenas */
   .desktop-only {
     display: none !important;
   }
-  
+  /* Exibe menu mobile em telas pequenas */
   .mobile-menu {
     display: block !important;
   }
-  
+  /* Empilha elementos verticalmente no mobile */
   .mobile-stack {
     flex-direction: column !important;
     gap: 16px !important;
   }
-  
+  /* Elemento ocupa toda a largura no mobile */
   .mobile-full {
     width: 100% !important;
   }
 }
 
 @media (min-width: 769px) {
+  /* Esconde elementos apenas para mobile em telas grandes */
   .mobile-only {
     display: none !important;
   }
-  
+  /* Exibe flexbox para desktop em telas grandes */
   .desktop-flex {
     display: flex !important;
   }

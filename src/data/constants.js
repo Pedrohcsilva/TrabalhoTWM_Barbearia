@@ -1,14 +1,15 @@
+// Informações de contato da barbearia
 export const CONTACT_INFO = {
-  phone: '(11) 99999-9999',
-  whatsapp: '5511999999999',
+  phone: '(34) 99999-9999',
+  whatsapp: '5534999999999',
   email: 'contato@barbeariapedro.com',
   address: {
-    street: 'Rua das Flores, 123',
+    street: 'Rua do batman, 123',
     neighborhood: 'Centro',
-    city: 'São Paulo',
-    state: 'SP',
-    zipCode: '01000-000',
-    full: 'Rua das Flores, 123 - Centro, São Paulo - SP, CEP: 01000-000'
+    city: 'Uberlândia',
+    state: 'MG',
+    zipCode: '38400-000',
+    full: 'Rua do Batman, 123 - Centro, Uberlândia - MG, CEP: 38400-000'
   },
   hours: {
     weekdays: '08:00 - 19:00',
@@ -17,12 +18,13 @@ export const CONTACT_INFO = {
     lunch: '12:00 - 13:00'
   },
   social: {
-    instagram: '@barbeariapedro',
-    facebook: 'barbeariapedro',
-    google: 'barbearia-pedro-sp'
+    instagram: '@Instagram',
+    facebook: 'facebook',
+    google: 'barbearia-pedro'
   }
 };
 
+// Horários disponíveis para agendamento
 export const TIME_SLOTS = [
   { value: '08:00', label: '08:00' },
   { value: '09:00', label: '09:00' },
@@ -34,6 +36,7 @@ export const TIME_SLOTS = [
   { value: '17:00', label: '17:00' }
 ];
 
+// Abas de navegação do site
 export const NAVIGATION_TABS = [
   { id: 'inicio', label: 'Início', path: '/' },
   { id: 'sobre', label: 'Sobre', path: '/sobre' },
@@ -42,6 +45,7 @@ export const NAVIGATION_TABS = [
   { id: 'agendamento', label: 'Agendamento', path: '/agendamento' }
 ];
 
+// Características principais da barbearia
 export const FEATURES = [
   {
     id: 1,
@@ -63,6 +67,7 @@ export const FEATURES = [
   }
 ];
 
+// Informações gerais do negócio
 export const BUSINESS_INFO = {
   name: 'Barbearia do Pedro',
   tagline: 'Tradição, Qualidade e Estilo em cada corte',

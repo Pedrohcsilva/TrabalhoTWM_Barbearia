@@ -1,20 +1,25 @@
+// Importa o React, ícones utilizados e os dados das características
 import React from 'react';
 import { Award, Users, Star } from 'lucide-react';
 import { FEATURES } from '../../data';
 
+// Mapeia os nomes dos ícones para os componentes correspondentes
 const iconComponents = {
   Award,
   Users,
   Star
 };
 
+// Componente da seção de características da barbearia
 const FeaturesSection = () => {
   return (
+    // Seção de características com cards e ícones
     <section 
       className="features-section"
       style={{ padding: '80px 0', background: 'white' }}
     >
       <div className="container">
+        {/* Título da seção */}
         <h2 
           style={{
             fontSize: '2.5rem',
@@ -27,21 +32,26 @@ const FeaturesSection = () => {
           Por que escolher a Barbearia do Pedro?
         </h2>
         
+        {/* Grid de cards de características */}
         <div className="grid grid-cols-3">
           {FEATURES.map((feature) => {
+            // Seleciona o ícone correto para cada característica
             const IconComponent = iconComponents[feature.icon];
             
             return (
+              // Card de característica
               <div 
                 key={feature.id}
                 className="card hover-lift animate-fadeIn"
                 style={{ textAlign: 'center' }}
               >
+                {/* Ícone da característica */}
                 <IconComponent 
                   color="#2563eb" 
                   size={64} 
                   style={{ marginBottom: '16px' }} 
                 />
+                {/* Título e descrição */}
                 <h3 className="card-title">{feature.title}</h3>
                 <p className="card-text">{feature.description}</p>
               </div>
@@ -53,4 +63,5 @@ const FeaturesSection = () => {
   );
 };
 
+// Exporta o componente para uso em outras partes do projeto
 export default FeaturesSection;

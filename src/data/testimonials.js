@@ -1,3 +1,4 @@
+// Lista de depoimentos de clientes
 export const testimonials = [
   { 
     id: 1,
@@ -37,6 +38,7 @@ export const testimonials = [
   }
 ];
 
+// Retorna depoimentos filtrados por nota mínima
 export const getTestimonialsByRating = (minRating = 5) => {
   return testimonials.filter(testimonial => testimonial.rating >= minRating);
 };

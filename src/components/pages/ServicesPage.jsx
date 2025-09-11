@@ -1,16 +1,24 @@
+
+// Página de serviços da barbearia
 import React from 'react';
+// Lista de serviços disponíveis
 import { services } from '../../data';
+// Card de serviço individual
 import { ServiceCard } from '../sections';
 
+// Props:
+// setActiveTab: função para trocar a aba ativa (usada para agendamento)
 const ServicesPage = ({ setActiveTab }) => {
+  // Função chamada ao clicar em um serviço (pode ser expandida para mostrar detalhes)
   const handleServiceClick = (service) => {
-    // Pode ser usado para mostrar mais detalhes ou navegar para agendamento
     setActiveTab('agendamento');
   };
 
+  // Renderiza a página de serviços
   return (
     <div className="page-container" style={{ paddingTop: '80px', minHeight: '100vh', background: '#f9fafb' }}>
       <div className="container" style={{ padding: '64px 20px' }}>
+        {/* Título da página */}
         <h1 
           style={{
             fontSize: '2.5rem',
@@ -22,7 +30,7 @@ const ServicesPage = ({ setActiveTab }) => {
         >
           Nossos Serviços
         </h1>
-        
+        {/* Lista de serviços em cards */}
         <div className="grid grid-cols-4" style={{ marginBottom: '64px' }}>
           {services.map((service) => (
             <ServiceCard 
@@ -51,7 +59,7 @@ const ServicesPage = ({ setActiveTab }) => {
           <p style={{ fontSize: '18px', marginBottom: '32px', opacity: 0.9 }}>
             Utilizamos apenas produtos de alta qualidade para garantir o melhor resultado e cuidado com seus cabelos e pele.
           </p>
-          
+          {/* Cards de produtos premium */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '32px', flexWrap: 'wrap', marginBottom: '32px' }}>
             <div style={{ textAlign: 'center' }}>
               <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>Shampoos</h4>
@@ -67,6 +75,7 @@ const ServicesPage = ({ setActiveTab }) => {
             </div>
           </div>
 
+          {/* Botão para agendar horário */}
           <button 
             onClick={() => setActiveTab('agendamento')}
             className="btn btn-secondary hover-lift"
@@ -82,7 +91,7 @@ const ServicesPage = ({ setActiveTab }) => {
           </button>
         </div>
 
-        {/* Seção de Dicas */}
+        {/* Seção de Dicas de cuidados */}
         <div style={{ marginTop: '64px' }}>
           <h2 
             style={{
@@ -95,7 +104,7 @@ const ServicesPage = ({ setActiveTab }) => {
           >
             Dicas de Cuidados
           </h2>
-          
+          {/* Cards de dicas */}
           <div className="grid grid-cols-3">
             <div className="card hover-lift">
               <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '12px' }}>
@@ -105,7 +114,6 @@ const ServicesPage = ({ setActiveTab }) => {
                 Lave o cabelo a cada 2-3 dias, use produtos adequados ao seu tipo de cabelo e evite água muito quente.
               </p>
             </div>
-            
             <div className="card hover-lift">
               <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '12px' }}>
                 Manutenção da Barba
@@ -114,7 +122,6 @@ const ServicesPage = ({ setActiveTab }) => {
                 Use óleos específicos para barba, escove diariamente e mantenha a higiene com produtos adequados.
               </p>
             </div>
-            
             <div className="card hover-lift">
               <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '12px' }}>
                 Frequência Ideal
@@ -130,4 +137,5 @@ const ServicesPage = ({ setActiveTab }) => {
   );
 };
 
+// Exporta a página para uso no App.jsx
 export default ServicesPage;

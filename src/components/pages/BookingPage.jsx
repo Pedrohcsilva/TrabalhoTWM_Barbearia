@@ -1,19 +1,19 @@
+// Importa o React e o componente de formulário de agendamento
 import React from 'react';
 import { BookingForm } from '../forms';
 
+// Componente principal da página de agendamento
 const BookingPage = () => {
+  // Função para lidar com o envio do formulário e mostrar apenas alerta de confirmação
   const handleBookingSubmit = (formData) => {
-    // Customizar o que acontece quando o formulário é enviado
-    const message = `Olá! Gostaria de agendar um horário:\n\nNome: ${formData.name}\nServiço: ${formData.service}\nData: ${formData.date}\nHorário: ${formData.time}\n\nAguardo confirmação. Obrigado!`;
-    
-    window.open(`https://wa.me/5511999999999?text=${encodeURIComponent(message)}`, '_blank');
-    
-    alert('Redirecionando para WhatsApp para confirmação do agendamento!');
+    alert('Horário marcado com sucesso! Obrigado por agendar conosco.');
   };
 
   return (
+    // Container principal da página de agendamento
     <div className="page-container" style={{ paddingTop: '80px', minHeight: '100vh', background: '#f9fafb' }}>
       <div className="container" style={{ padding: '64px 20px' }}>
+        {/* Título da página */}
         <h1 
           style={{
             fontSize: '2.5rem',
@@ -26,6 +26,7 @@ const BookingPage = () => {
           Agendar Horário
         </h1>
         
+        {/* Descrição da página */}
         <p 
           style={{
             textAlign: 'center',
@@ -40,9 +41,10 @@ const BookingPage = () => {
           Entraremos em contato via WhatsApp para confirmação.
         </p>
 
+        {/* Formulário de agendamento */}
         <BookingForm onSubmit={handleBookingSubmit} />
 
-        {/* Informações Adicionais */}
+        {/* Informações adicionais sobre o processo de agendamento */}
         <div style={{ marginTop: '48px', maxWidth: '600px', margin: '48px auto 0' }}>
           <div 
             style={{
@@ -57,6 +59,7 @@ const BookingPage = () => {
             </h3>
             
             <div style={{ display: 'grid', gap: '16px' }}>
+              {/* Passo 1 */}
               <div style={{ display: 'flex', alignItems: 'start', gap: '12px' }}>
                 <div 
                   style={{
@@ -80,6 +83,7 @@ const BookingPage = () => {
                 </p>
               </div>
               
+              {/* Passo 2 */}
               <div style={{ display: 'flex', alignItems: 'start', gap: '12px' }}>
                 <div 
                   style={{
@@ -103,6 +107,7 @@ const BookingPage = () => {
                 </p>
               </div>
               
+              {/* Passo 3 */}
               <div style={{ display: 'flex', alignItems: 'start', gap: '12px' }}>
                 <div 
                   style={{
@@ -133,4 +138,5 @@ const BookingPage = () => {
   );
 };
 
+// Exporta o componente para uso em outras partes do projeto
 export default BookingPage;

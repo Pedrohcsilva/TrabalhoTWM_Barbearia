@@ -1,4 +1,5 @@
-/* Navigation Styles */
+/* ====== Estilos da Navegação ====== */
+/* Barra de navegação fixa no topo */
 .navbar {
   position: fixed;
   top: 0;
@@ -7,43 +8,53 @@
   transition: all 0.3s ease;
 }
 
+/* Fundo escuro e sombra quando a navbar está rolada */
 .navbar-scrolled {
   background: rgba(30, 58, 138, 0.95);
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
+/* Fundo escuro padrão da navbar */
 .navbar-transparent {
-  background: transparent;
+  background: rgba(30, 58, 138, 0.95); /* fundo escuro igual ao scrolled */
 }
 
+/* Container interno da navbar, organiza logo e menu */
 .nav-content {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  padding: 16px 20px;
+  padding: 24px 32px 16px 32px;
+  gap: 48px;
 }
 
+/* Logo e texto do lado esquerdo */
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  padding-right: 24px;
 }
 
+/* Texto do logo */
 .logo-text {
   color: white;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: bold;
   margin: 0;
+  letter-spacing: 1px;
 }
 
+/* Menu de navegação desktop */
 .desktop-menu {
   display: flex;
   gap: 32px;
 }
 
+/* Botão do menu desktop */
 .nav-button {
   background: none;
   border: none;
@@ -56,14 +67,17 @@
   border-bottom: 2px solid transparent;
 }
 
+/* Hover do botão do menu desktop */
 .nav-button:hover {
   color: #93c5fd;
 }
 
+/* Botão ativo do menu desktop */
 .nav-button-active {
   border-bottom: 2px solid #93c5fd;
 }
 
+/* Botão para abrir menu mobile */
 .mobile-menu-button {
   background: none;
   border: none;
@@ -71,12 +85,14 @@
   cursor: pointer;
 }
 
+/* Menu mobile aberto */
 .mobile-menu {
   background: rgba(30, 58, 138, 0.95);
   backdrop-filter: blur(10px);
   padding-bottom: 16px;
 }
 
+/* Botão do menu mobile */
 .mobile-menu-item {
   background: none;
   border: none;
@@ -90,15 +106,18 @@
   transition: all 0.2s ease;
 }
 
+/* Hover do botão do menu mobile */
 .mobile-menu-item:hover {
   background: rgba(30, 58, 138, 0.6);
 }
 
+/* Botão ativo do menu mobile */
 .mobile-menu-item-active {
   background: rgba(30, 58, 138, 0.8);
 }
 
-/* Button Styles */
+/* ====== Estilos dos Botões ====== */
+/* Botão padrão */
 .btn {
   border: none;
   border-radius: 8px;
@@ -111,6 +130,7 @@
   justify-content: center;
 }
 
+/* Botão primário */
 .btn-primary {
   background: #2563eb;
   color: white;
@@ -118,12 +138,14 @@
   font-size: 18px;
 }
 
+/* Hover do botão primário */
 .btn-primary:hover {
   background: #1d4ed8;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
+/* Botão secundário */
 .btn-secondary {
   background: transparent;
   color: white;
@@ -132,17 +154,20 @@
   font-size: 18px;
 }
 
+/* Hover do botão secundário */
 .btn-secondary:hover {
   background: white;
   color: #1e3a8a;
 }
 
+/* Botão pequeno */
 .btn-small {
   padding: 12px 24px;
   font-size: 16px;
 }
 
-/* Card Styles */
+/* ====== Estilos dos Cards ====== */
+/* Card padrão */
 .card {
   background: white;
   padding: 24px;
@@ -151,16 +176,19 @@
   transition: all 0.3s ease;
 }
 
+/* Hover do card */
 .card:hover {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   transform: translateY(-2px);
 }
 
+/* Ícone do card */
 .card-icon {
   font-size: 48px;
   margin-bottom: 16px;
 }
 
+/* Título do card */
 .card-title {
   font-size: 20px;
   font-weight: bold;
@@ -168,6 +196,7 @@
   margin-bottom: 8px;
 }
 
+/* Preço do card */
 .card-price {
   font-size: 24px;
   font-weight: bold;
@@ -175,22 +204,26 @@
   margin-bottom: 12px;
 }
 
+/* Texto do card */
 .card-text {
   color: #6b7280;
   line-height: 1.6;
 }
 
-/* Form Styles */
+/* ====== Estilos dos Formulários ====== */
+/* Grupo de campos do formulário */
 .form-group {
   margin-bottom: 24px;
 }
 
+/* Linha de campos do formulário (duas colunas) */
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 
+/* Label dos campos do formulário */
 .label {
   display: block;
   font-size: 14px;
@@ -199,6 +232,7 @@
   margin-bottom: 8px;
 }
 
+/* Campos de input, select e textarea */
 .input, .select, .textarea {
   width: 100%;
   padding: 12px 16px;
@@ -209,40 +243,48 @@
   box-sizing: border-box;
 }
 
+/* Efeito de foco nos campos do formulário */
 .input:focus, .select:focus, .textarea:focus {
   outline: none;
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
+/* Textarea ajustável */
 .textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-/* Grid Layouts */
+/* ====== Estilos de Grid ====== */
+/* Grid padrão */
 .grid {
   display: grid;
   gap: 32px;
 }
 
+/* Grid de uma coluna */
 .grid-cols-1 {
   grid-template-columns: 1fr;
 }
 
+/* Grid de duas colunas */
 .grid-cols-2 {
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
 }
 
+/* Grid de três colunas */
 .grid-cols-3 {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
+/* Grid de quatro colunas */
 .grid-cols-4 {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
-/* Responsive Grid */
+/* ====== Grid Responsivo ====== */
+/* Ajusta grids e formulários para telas pequenas */
 @media (max-width: 768px) {
   .grid-cols-2,
   .grid-cols-3,

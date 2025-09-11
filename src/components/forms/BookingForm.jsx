@@ -1,40 +1,108 @@
-import React from 'react';
+// Importa o React, hook personalizado para manipulação de formulário, dados de serviços e horários, e funções utilitárias
+import React, { useState } from 'react';
 import { useFormData } from '../../hooks';
 import { services, TIME_SLOTS } from '../../data';
 import { validateBookingForm, formatWhatsAppMessage } from '../../utils';
 
+// Componente de formulário de agendamento
 const BookingForm = ({ onSubmit }) => {
+  // Estado inicial do formulário
   const initialData = {
     name: '',
     phone: '',
     service: '',
     date: '',
-    time: ''
+    time: '',
+    cep: '',
+    street: '',
+    neighborhood: '',
+    city: '',
+    state: ''
   };
 
-  const { formData, errors, handleInputChange, resetForm, setErrors } = useFormData(initialData);
+  // Utiliza hook personalizado para manipular dados, erros e funções do formulário
+  const { formData, errors, handleInputChange, resetForm, setErrors, setFormData } = useFormData(initialData);
 
+  // Wrapper para resetForm com log
+  const resetFormWithLog = () => {
+    console.log('Formulário resetado!');
+    resetForm();
+  };
+
+  // Handler para logar serviço selecionado
+  const handleServiceChange = (e) => {
+    handleInputChange(e);
+    if (e.target.name === 'service') {
+      console.log('Serviço selecionado:', e.target.value);
+    }
+  };
+
+  // Handler para logar data e horário selecionados
+  const handleDateTimeChange = (e) => {
+    handleInputChange(e);
+    if (e.target.name === 'date') {
+      console.log('Data selecionada:', e.target.value);
+    }
+    if (e.target.name === 'time') {
+      console.log('Horário selecionado:', e.target.value);
+    }
+  };
+
+  // Estado para controle de carregamento do CEP
+  const [loadingCep, setLoadingCep] = useState(false);
+
+  // Função para buscar endereço pelo CEP
+  const handleCepBlur = async (e) => {
+    const cep = e.target.value.replace(/\D/g, '');
+    console.log('Buscando endereço para o CEP:', cep);
+    if (cep.length === 8) {
+      setLoadingCep(true);
+      try {
+        const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const data = await response.json();
+        console.log('Resposta da API ViaCEP:', data);
+        if (!data.erro) {
+          setFormData((prev) => ({
+            ...prev,
+            street: data.logradouro || '',
+            neighborhood: data.bairro || '',
+            city: data.localidade || '',
+            state: data.uf || ''
+          }));
+        }
+      } catch (err) {
+        console.error('Erro ao buscar CEP:', err);
+      }
+      setLoadingCep(false);
+    }
+  };
+
+  // Função para lidar com o envio do formulário
   const handleSubmit = () => {
+    // Valida o formulário usando função utilitária
     const validation = validateBookingForm(formData);
-    
+    console.log('Dados do formulário enviados:', formData);
+    // Se válido, executa ação de envio ou integração padrão com WhatsApp
     if (validation.isValid) {
       if (onSubmit) {
         onSubmit(formData);
       } else {
-        // Default WhatsApp integration
-        const message = formatWhatsAppMessage(formData);
-        window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
-        alert('Redirecionando para WhatsApp para confirmação do agendamento!');
+        // Apenas alerta de confirmação, sem abrir WhatsApp
+  alert('Horário marcado com sucesso! Obrigado por agendar conosco.');
+  console.log('Horário marcado para:', formData);
       }
-      resetForm();
+      resetFormWithLog(); // Limpa o formulário com log
     } else {
-      setErrors(validation.errors);
+      setErrors(validation.errors); // Exibe erros de validação
+      console.warn('Erros de validação:', validation.errors);
     }
   };
 
+  // Data de hoje para limitar o campo de data
   const today = new Date().toISOString().split('T')[0];
 
   return (
+    // Container do formulário de agendamento
     <div className="container" style={{ maxWidth: '600px' }}>
       <div 
         style={{
@@ -44,6 +112,7 @@ const BookingForm = ({ onSubmit }) => {
           boxShadow: '0 10px 25px rgba(0,0,0,0.1)'
         }}
       >
+        {/* Linha de campos nome e telefone */}
         <div className="form-row">
           <div className="form-group">
             <label className="label">Nome Completo *</label>
@@ -56,6 +125,7 @@ const BookingForm = ({ onSubmit }) => {
               placeholder="Seu nome completo"
               style={errors.name ? { borderColor: '#ef4444' } : {}}
             />
+            {/* Exibe erro de validação do nome */}
             {errors.name && (
               <small style={{ color: '#ef4444', fontSize: '12px' }}>
                 {errors.name}
@@ -71,9 +141,10 @@ const BookingForm = ({ onSubmit }) => {
               value={formData.phone}
               onChange={handleInputChange}
               className="input"
-              placeholder="(11) 99999-9999"
+              placeholder="(34) 99999-9999"
               style={errors.phone ? { borderColor: '#ef4444' } : {}}
             />
+            {/* Exibe erro de validação do telefone */}
             {errors.phone && (
               <small style={{ color: '#ef4444', fontSize: '12px' }}>
                 {errors.phone}
@@ -82,12 +153,87 @@ const BookingForm = ({ onSubmit }) => {
           </div>
         </div>
 
+        {/* Linha de endereço do cliente */}
+        <div className="form-row">
+          <div className="form-group">
+            <label className="label">CEP *</label>
+            <input
+              type="text"
+              name="cep"
+              value={formData.cep}
+              onChange={handleInputChange}
+              onBlur={handleCepBlur}
+              className="input"
+              placeholder="Digite o CEP"
+              maxLength={9}
+              style={errors.cep ? { borderColor: '#ef4444' } : {}}
+              autoComplete="postal-code"
+            />
+            {loadingCep && <small style={{ color: '#2563eb' }}>Buscando endereço...</small>}
+            {errors.cep && (
+              <small style={{ color: '#ef4444', fontSize: '12px' }}>{errors.cep}</small>
+            )}
+          </div>
+          <div className="form-group">
+            <label className="label">Rua</label>
+            <input
+              type="text"
+              name="street"
+              value={formData.street}
+              onChange={handleInputChange}
+              className="input"
+              placeholder="Rua"
+              autoComplete="street-address"
+            />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label className="label">Bairro</label>
+            <input
+              type="text"
+              name="neighborhood"
+              value={formData.neighborhood}
+              onChange={handleInputChange}
+              className="input"
+              placeholder="Bairro"
+              autoComplete="address-level2"
+            />
+          </div>
+          <div className="form-group">
+            <label className="label">Cidade</label>
+            <input
+              type="text"
+              name="city"
+              value={formData.city}
+              onChange={handleInputChange}
+              className="input"
+              placeholder="Cidade"
+              autoComplete="address-level2"
+            />
+          </div>
+          <div className="form-group">
+            <label className="label">Estado</label>
+            <input
+              type="text"
+              name="state"
+              value={formData.state}
+              onChange={handleInputChange}
+              className="input"
+              placeholder="Estado"
+              autoComplete="address-level1"
+              maxLength={2}
+            />
+          </div>
+        </div>
+
+        {/* Campo de serviço desejado */}
         <div className="form-group">
           <label className="label">Serviço Desejado *</label>
           <select
             name="service"
             value={formData.service}
-            onChange={handleInputChange}
+            onChange={handleServiceChange}
             className="select"
             style={errors.service ? { borderColor: '#ef4444' } : {}}
           >
@@ -98,6 +244,7 @@ const BookingForm = ({ onSubmit }) => {
               </option>
             ))}
           </select>
+          {/* Exibe erro de validação do serviço */}
           {errors.service && (
             <small style={{ color: '#ef4444', fontSize: '12px' }}>
               {errors.service}
@@ -105,6 +252,7 @@ const BookingForm = ({ onSubmit }) => {
           )}
         </div>
 
+        {/* Linha de campos data e horário */}
         <div className="form-row">
           <div className="form-group">
             <label className="label">Data *</label>
@@ -112,11 +260,12 @@ const BookingForm = ({ onSubmit }) => {
               type="date"
               name="date"
               value={formData.date}
-              onChange={handleInputChange}
+              onChange={handleDateTimeChange}
               className="input"
               min={today}
               style={errors.date ? { borderColor: '#ef4444' } : {}}
             />
+            {/* Exibe erro de validação da data */}
             {errors.date && (
               <small style={{ color: '#ef4444', fontSize: '12px' }}>
                 {errors.date}
@@ -129,7 +278,7 @@ const BookingForm = ({ onSubmit }) => {
             <select
               name="time"
               value={formData.time}
-              onChange={handleInputChange}
+              onChange={handleDateTimeChange}
               className="select"
               style={errors.time ? { borderColor: '#ef4444' } : {}}
             >
@@ -140,6 +289,7 @@ const BookingForm = ({ onSubmit }) => {
                 </option>
               ))}
             </select>
+            {/* Exibe erro de validação do horário */}
             {errors.time && (
               <small style={{ color: '#ef4444', fontSize: '12px' }}>
                 {errors.time}
@@ -148,6 +298,7 @@ const BookingForm = ({ onSubmit }) => {
           </div>
         </div>
 
+        {/* Botão de envio */}
         <button
           onClick={handleSubmit}
           className="btn btn-primary hover-lift"
@@ -156,6 +307,7 @@ const BookingForm = ({ onSubmit }) => {
           Confirmar Agendamento
         </button>
 
+        {/* Instruções importantes para o usuário */}
         <div 
           style={{
             marginTop: '32px',
@@ -187,4 +339,5 @@ const BookingForm = ({ onSubmit }) => {
   );
 };
 
+// Exporta o componente para uso em outras partes do projeto
 export default BookingForm;

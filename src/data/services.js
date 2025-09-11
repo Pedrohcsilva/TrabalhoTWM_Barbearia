@@ -1,3 +1,4 @@
+// Lista de serviços oferecidos pela barbearia
 export const services = [
   { 
     id: 1,
@@ -43,10 +44,12 @@ export const services = [
   }
 ];
 
+// Retorna um serviço pelo id
 export const getServiceById = (id) => {
   return services.find(service => service.id === id);
 };
 
+// Retorna serviços filtrados por categoria
 export const getServicesByCategory = (category) => {
   return services.filter(service => service.category === category);
 };
